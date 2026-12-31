@@ -54,7 +54,7 @@ async function finish() {
   if (was === 'focus') await db.save({ type: 'session', date: today(new Date(endedAt)), minutes: config.focus, subjectId: s.subjectId });
   const msg = was === 'focus' ? '¡Bien hecho! Toca descansar.' : 'Fin del descanso. A por otra.';
   toast(msg);
-  try { if (document.hidden && Notification.permission === 'granted') new Notification('Estudio', { body: msg }); } catch { /* */ }
+  try { if (document.hidden && Notification.permission === 'granted') new Notification('Apuntes', { body: msg }); } catch { /* */ }
 }
 
 export function paint() {
@@ -63,7 +63,7 @@ export function paint() {
   document.querySelectorAll('[data-mode]').forEach(e => e.classList.toggle('on', e.dataset.mode === s.mode));
   const ring = document.querySelector('.ring');
   if (ring) ring.style.setProperty('--p', 100 - left() / total() * 100);
-  document.title = s.end ? `${clock()} · ${NAMES[s.mode]}` : 'Estudio';
+  document.title = s.end ? `${clock()} · ${NAMES[s.mode]}` : 'Apuntes';
 }
 
 export function start() {
