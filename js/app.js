@@ -32,7 +32,7 @@ async function start() {
   db.listeners.add(() => {
     // No se repinta el formulario de la PAU ni el buscador mientras se escribe.
     const typing = main.contains(document.activeElement) && document.activeElement.matches('input:not([type=checkbox]), select');
-    if (!/^#(pau|buscar)/.test(location.hash) || !typing) refresh();
+    if (location.hash !== '#tutorial' && (!/^#(pau|buscar)/.test(location.hash) || !typing)) refresh();
     $('#sync').classList.add('pending');
     autoSync();
   });

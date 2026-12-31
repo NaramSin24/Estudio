@@ -311,6 +311,18 @@ function pau(root) {
   f.oninput = calc; f.onsubmit = e => e.preventDefault(); calc();
 }
 
+/* ---------- Tutorial ---------- */
+const CHAPTERS = [[3.2, 'Inicio'], [7.4, 'Crear asignaturas'], [15.9, 'Subir apuntes de Canva'], [20.8, 'Abrir un PDF'], [26.6, 'Buscar'], [30.3, 'Pomodoro'], [36.7, 'Exámenes y horario'], [45.7, 'Tarjetas'], [53.9, 'Nota de la PAU']];
+function tutorial(root) {
+  root.innerHTML = `<h1>Tutorial</h1><p class="muted">Un minuto para conocer la app. Toca un apartado para ir directamente a él.</p>
+    <video class="tuto" src="video/tutorial.mp4" poster="video/portada.jpg" controls playsinline muted preload="metadata"></video>
+    <p class="muted" id="tutoerr" hidden>No se ha podido cargar el vídeo. Hace falta conexión a internet para verlo.</p>
+    <div class="row wrap">${CHAPTERS.map(([s, n]) => `<button class="btn ghost" data-at="${s}">${n}</button>`).join('')}</div>`;
+  const v = $('video', root);
+  v.onerror = () => { $('#tutoerr', root).hidden = false; };
+  on(root, '[data-at]', b => { v.currentTime = +b.dataset.at; v.play().catch(() => {}); v.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
+}
+
 /* ---------- Ajustes ---------- */
 function settings(root) {
   const last = drive.lastSync();
@@ -388,6 +400,6 @@ export function render(root) {
   delete root.dataset.subject; delete root.dataset.folder;
   if (page !== 'tarjetas') study = null;
   ({ '': home, asignaturas: subjectList, asignatura: r => subjectView(r, a, b), buscar: search, pomodoro: pomodoroView,
-    calendario: calendar, tarjetas: cards, pau, ajustes: settings }[page] || home)(root);
+    calendario: calendar, tarjetas: cards, pau, tutorial, ajustes: settings }[page] || home)(root);
   document.querySelectorAll('#nav a').forEach(l => l.classList.toggle('on', l.hash === '#' + (page === 'asignatura' ? 'asignaturas' : page) || (!page && l.hash === '#')));
 }

@@ -95,3 +95,4 @@ h1 { font-size:2.4rem; } h2 { font-size:1.6rem; line-height:1.2; }
 .stat:nth-child(2) { background:#ffd3e0; transform:rotate(1deg); }
 .stat:nth-child(3) { background:#cdeefd; transform:rotate(-.6deg); }
 .stat, .stat b { color:var(--ink); }
+.tuto { display:block; width:min(100%,calc(50vh * 16 / 9)); aspect-ratio:16/9; border:2px solid var(--ink); border-radius:6px 18px 8px 16px; background:#fdfcf7; }
