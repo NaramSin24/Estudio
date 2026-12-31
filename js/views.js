@@ -72,7 +72,7 @@ function home(root) {
   <p class="muted">${new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
   <div class="stats">
     ${pau ? `<a class="stat" href="#pau"><b>${daysTo(pau[1])}</b>días para la PAU</a>` : ''}
-    <a class="stat" href="#tarjetas"><b>${due}</b>tarjetas por repasar</a>
+    <a class="stat" href="#tarjetas"><b>${due}</b>${due === 1 ? 'tarjeta' : 'tarjetas'} por repasar</a>
     <a class="stat" href="#pomodoro"><b>${minutes}</b>min estudiados hoy</a></div>
   ${subjects().length ? '' : `<section class="card"><h2>Empieza creando tus asignaturas</h2><button class="btn" data-addsubject>+ Asignatura</button></section>`}
   <div class="grid">${taskBlock()}
@@ -88,7 +88,8 @@ function home(root) {
 /* ---------- Asignaturas y carpetas ---------- */
 function subjectList(root) {
   const active = subjects(), archived = subjects(true).filter(s => s.archived), all = db.list('file');
-  const tile = s => `<a class="tile" style="--c:${esc(s.color)}" href="#asignatura/${s.id}"><span>${esc(s.icon)}</span><b>${esc(s.name)}</b><small>${all.filter(f => f.subjectId === s.id).length} elementos</small></a>`;
+  const count = s => { const n = all.filter(f => f.subjectId === s.id).length; return `${n} ${n === 1 ? 'elemento' : 'elementos'}`; };
+  const tile = s => `<a class="tile" style="--c:${esc(s.color)}" href="#asignatura/${s.id}"><span>${esc(s.icon)}</span><b>${esc(s.name)}</b><small>${count(s)}</small></a>`;
   const loose = all.filter(f => !db.get(f.subjectId));
   root.innerHTML = `<div class="row"><h1 class="grow">Asignaturas</h1><button class="btn" data-add>+ Asignatura</button></div>
     <div class="tiles">${active.map(tile).join('') || empty('Todavía no hay asignaturas.')}</div>
@@ -250,7 +251,7 @@ function cards(root) {
   root.innerHTML = `<div class="row"><h1 class="grow">Tarjetas</h1><button class="btn" data-add>+ Tarjeta</button></div>
     ${groups.map(([s, cs]) => { const due = cs.filter(c => c.due <= today()).length; return `<section class="card bar" style="--c:${esc(s.color)}">
       <div class="row"><h2 class="grow">${esc(s.icon)} ${esc(s.name)}</h2><button class="btn" data-study="${s.id}" ${due ? '' : 'disabled'}>Repasar ${due}</button></div>
-      <details><summary>${cs.length} tarjetas</summary><ul class="list">${cs.map(c => `<li><button class="plain grow" data-card="${c.id}">${esc(c.front)}<small>Próximo repaso: ${niceDate(c.due)}</small></button></li>`).join('')}</ul></details></section>`; }).join('') || empty('Crea tarjetas con una pregunta y su respuesta. La app decide cuándo repasar cada una.')}`;
+      <details><summary>${cs.length} ${cs.length === 1 ? 'tarjeta' : 'tarjetas'}</summary><ul class="list">${cs.map(c => `<li><button class="plain grow" data-card="${c.id}">${esc(c.front)}<small>Próximo repaso: ${niceDate(c.due)}</small></button></li>`).join('')}</ul></details></section>`; }).join('') || empty('Crea tarjetas con una pregunta y su respuesta. La app decide cuándo repasar cada una.')}`;
   on(root, '[data-add]', () => editCard());
   on(root, '[data-card]', b => editCard(db.get(b.dataset.card)));
   on(root, '[data-study]', b => {
