@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Estudio</title>
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav id="nav">
+    <a href="#"><span>🏠</span>Inicio</a>
+    <a href="#asignaturas"><span>📚</span>Apuntes</a>
+    <a href="#buscar"><span>🔍</span>Buscar</a>
+    <a href="#pomodoro"><span>⏱️</span>Estudiar</a>
+    <a href="#calendario"><span>📅</span>Agenda</a>
+    <a href="#tarjetas"><span>🃏</span>Tarjetas</a>
+    <a href="#pau"><span>🎓</span>PAU</a>
+    <a href="#ajustes"><span>⚙️</span>Ajustes</a>
+  </nav>
+  <button id="sync" class="icon" title="Sincronizar con Drive">☁️</button>
+  <main id="main"></main>
+  <div id="update" hidden>Hay una versión nueva. <button class="btn">Actualizar</button></div>
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
