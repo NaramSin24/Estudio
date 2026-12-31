@@ -16,5 +16,5 @@ Abrir la web en Chrome y pulsar el icono "Instalar" de la barra de direcciones.
 La app solo puede ver los archivos que ella misma crea en Drive.
 
 ## Créditos
-Letra de la firma: Dancing Script (OFL, ver `fonts/LICENSE`).
+Letras: Dancing Script, Caveat y Nunito (OFL, ver `fonts/`).
 Visor PDF: [pdf.js](https://github.com/mozilla/pdf.js) (Apache 2.0, ver `vendor/LICENSE`).
