@@ -1,5 +1,5 @@
 // Cambiar VERSION en cada publicación para que salga el aviso de actualización.
-const VERSION = 'estudio-v2';
+const VERSION = 'estudio-v3';
 const FILES = ['./', 'index.html', 'style.css', 'fonts/firma.woff2', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
   'js/app.js', 'js/db.js', 'js/ui.js', 'js/views.js', 'js/files.js', 'js/pomodoro.js', 'js/drive.js', 'js/config.js',
   'vendor/pdf.min.mjs', 'vendor/pdf.worker.min.mjs'];

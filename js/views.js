@@ -30,8 +30,8 @@ export async function editSubject(s = {}) {
 const sortedTasks = () => db.list('task').filter(t => !t.done || t.doneOn === today()).sort((a, b) => a.done - b.done || a.created - b.created);
 function taskBlock() {
   return `<section class="card"><h2>Tareas de hoy</h2><ul class="list">${sortedTasks().map(t => `<li>
-      <label class="check"><input type="checkbox" data-task="${t.id}" ${t.done ? 'checked' : ''}><span class="${t.done ? 'done' : ''}">${esc(t.text)}</span></label>
-      ${chip(t.subjectId)}<button class="icon" data-deltask="${t.id}" title="Quitar">✕</button></li>`).join('') || '<li class="muted">Nada pendiente.</li>'}</ul>
+      <label class="check"><input type="checkbox" data-task="${t.id}" ${t.done ? 'checked' : ''}><span><span class="${t.done ? 'done' : ''}">${esc(t.text)}</span>${t.subjectId ? `<small>${chip(t.subjectId)}</small>` : ''}</span></label>
+      <button class="icon" data-deltask="${t.id}" title="Quitar">✕</button></li>`).join('') || '<li class="muted">Nada pendiente.</li>'}</ul>
     <button class="btn" data-addtask>+ Tarea</button></section>`;
 }
 function bindTasks(root) {
