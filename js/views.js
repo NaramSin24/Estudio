@@ -311,6 +311,40 @@ function pau(root) {
   f.oninput = calc; f.onsubmit = e => e.preventDefault(); calc();
 }
 
+/* ---------- Dudas ---------- */
+const ASK = [
+  ['Explícamelo paso a paso', 'Explícame paso a paso {tema}, con un ejemplo sencillo. Al final hazme una pregunta para comprobar si lo he entendido.'],
+  ['Dame pistas, no la solución', 'Tengo una duda con un ejercicio sobre {tema}. No me des la solución: dame una pista cada vez y espera mi respuesta. El ejercicio es: '],
+  ['Hazme un test', 'Hazme un test de 10 preguntas sobre {tema}, con 4 opciones cada una. Pregúntamelas de una en una y corrígeme explicando los fallos.'],
+  ['Pregúntame como en la PAU', 'Ponme una pregunta tipo PAU de la Comunitat Valenciana sobre {tema}. Cuando responda, corrígela y dime qué me falta para mejorar la nota.'],
+  ['Corrige mi texto', 'Corrige este texto sobre {tema}. Señala los errores y dime por qué lo son, sin reescribirlo entero: '],
+  ['Resumen y esquema', 'Hazme un resumen breve y un esquema sobre {tema} con las ideas que más suelen caer en examen.'],
+  ['Tarjetas de repaso', 'Crea 10 tarjetas de pregunta y respuesta corta sobre {tema} para memorizar.'],
+];
+const doubt = { subject: '', topic: '' };
+function doubts(root) {
+  root.innerHTML = `<h1>Dudas</h1>
+    <div class="grid"><section class="card"><h2>✨ Gemini</h2><p>Para dudas sueltas: explicaciones, ejercicios y correcciones.</p><a class="btn" href="https://gemini.google.com/app" target="_blank" rel="noopener">Abrir Gemini</a></section>
+      <section class="card"><h2>📓 NotebookLM</h2><p>Sube tus PDF y pregúntale sobre tus propios apuntes.</p><a class="btn" href="https://notebooklm.google.com" target="_blank" rel="noopener">Abrir NotebookLM</a></section></div>
+    <section class="card"><h2>Preguntas preparadas</h2><p class="muted">Di qué estás estudiando, toca una pregunta para copiarla y pégala en Gemini o NotebookLM.</p>
+      <div class="row wrap"><label>Asignatura<select id="dsub">${subjectOptions('Cualquiera').map(([k, l]) => `<option value="${esc(k)}" ${k === doubt.subject ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
+      <label>Tema<input id="dtopic" value="${esc(doubt.topic)}" placeholder="Por ejemplo: el mito de la caverna"></label></div>
+      <div class="asks">${ASK.map(([t], i) => `<button class="ask" data-ask="${i}"><b>${t}</b><small></small></button>`).join('')}</div></section>
+    <p class="muted">La IA a veces se equivoca: comprueba lo importante con tus apuntes. No escribas datos personales.</p>`;
+  const text = i => {
+    const s = db.get(doubt.subject)?.name, t = doubt.topic.trim();
+    return ASK[i][1].replace('{tema}', () => t && s ? `${t} (${s}, 2º de Bachillerato)` : t || s ? `${t || s} (2º de Bachillerato)` : '[escribe aquí el tema]');
+  };
+  const paint = () => root.querySelectorAll('[data-ask]').forEach(b => $('small', b).textContent = text(+b.dataset.ask));
+  $('#dsub', root).onchange = e => { doubt.subject = e.target.value; paint(); };
+  $('#dtopic', root).oninput = e => { doubt.topic = e.target.value; paint(); };
+  on(root, '[data-ask]', async b => {
+    try { await navigator.clipboard.writeText(text(+b.dataset.ask)); toast('Copiada. Ábrelo arriba y pégala.'); }
+    catch { await form('Copia la pregunta', [{ name: 't', label: 'Mantén pulsado para copiar', type: 'textarea', value: text(+b.dataset.ask) }], { ok: 'Listo' }); }
+  });
+  paint();
+}
+
 /* ---------- Tutorial ---------- */
 const CHAPTERS = [[3.2, 'Inicio'], [7.4, 'Crear asignaturas'], [15.9, 'Subir apuntes de Canva'], [20.8, 'Abrir un PDF'], [26.6, 'Buscar'], [30.3, 'Pomodoro'], [36.7, 'Exámenes y horario'], [45.7, 'Tarjetas'], [53.9, 'Nota de la PAU']];
 function tutorial(root) {
@@ -400,6 +434,6 @@ export function render(root) {
   delete root.dataset.subject; delete root.dataset.folder;
   if (page !== 'tarjetas') study = null;
   ({ '': home, asignaturas: subjectList, asignatura: r => subjectView(r, a, b), buscar: search, pomodoro: pomodoroView,
-    calendario: calendar, tarjetas: cards, pau, tutorial, ajustes: settings }[page] || home)(root);
+    calendario: calendar, tarjetas: cards, pau, dudas: doubts, tutorial, ajustes: settings }[page] || home)(root);
   document.querySelectorAll('#nav a').forEach(l => l.classList.toggle('on', l.hash === '#' + (page === 'asignatura' ? 'asignaturas' : page) || (!page && l.hash === '#')));
 }
