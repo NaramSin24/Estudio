@@ -368,7 +368,8 @@ function settings(root) {
         : '<p class="muted">Falta configurar el acceso de Google (se hace una sola vez).</p><button class="btn ghost" data-client>Introducir identificador</button>'}</section>
     <section class="card"><h2>Copia de seguridad en archivo</h2><p class="muted">Guarda todo (apuntes incluidos) en un solo archivo.</p>
       <div class="row wrap"><button class="btn" data-export>Descargar copia</button><label class="btn ghost">Restaurar copia<input type="file" accept=".json" hidden id="imp"></label></div></section>
-    <section class="card"><h2>Espacio</h2><p id="space" class="muted">Calculando…</p></section>`;
+    <section class="card"><h2>Espacio</h2><p id="space" class="muted">Calculando…</p></section>
+    <p><a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a></p>`;
   on(root, '[data-client]', async () => {
     const r = await form('Acceso de Google', [{ name: 'id', label: 'Identificador de cliente OAuth', required: true }]);
     if (r) { drive.setClientId(r.id); drive.preload(); settings(root); }
